@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Student {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  phone     String
+  address   String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  receipts  Receipt[]
+}
+
+model Receipt {
+  id            String   @id
+  studentId     String
+  student       Student  @relation(fields: [studentId], references: [id])
+  course        String
+  batchDate     String
+  mode          String
+  totalFee      Float
+  amountPaid    Float
+  balanceDue    Float
+  paymentMode   String
+  transactionId String?
+  notes         String?
+  emailSent     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
+
+model CourseCatalog {
+  id         String   @id @default(cuid())
+  label      String   @unique
+  duration   String   @default("")
+  defaultFee Float    @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
