@@ -153,6 +153,12 @@ export default async function ReceiptPage({ params }: ReceiptPageProps) {
                   <InfoRow label="Course" value={getCourseName(receipt.course)} />
                   <InfoRow label="Batch" value={batchLabel} />
                   <InfoRow label="Mode" value={getModeLabel(receipt.mode)} />
+                  <InfoRow
+                    label="Counsellor"
+                    value={receipt.counsellorName || "-"}
+                  />
+                  <InfoRow label="Branch" value={receipt.branchName || "-"} />
+                  <InfoRow label="Location" value={receipt.location || "-"} />
                 </div>
               </div>
             </div>

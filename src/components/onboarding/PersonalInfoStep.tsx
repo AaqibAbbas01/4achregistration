@@ -57,6 +57,35 @@ export function PersonalInfoStep() {
         error={errors.address?.message as string}
         {...register("address")}
       />
+
+      <div className="border-t border-gray-200 pt-5">
+        <h3 className="text-sm font-semibold text-gray-900">
+          Registration Details
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
+          <Input
+            label="Counsellor Name"
+            placeholder="e.g. Priya Singh"
+            required
+            error={errors.counsellorName?.message as string}
+            {...register("counsellorName")}
+          />
+          <Input
+            label="Branch Name"
+            placeholder="e.g. Noida"
+            required
+            error={errors.branchName?.message as string}
+            {...register("branchName")}
+          />
+          <Input
+            label="Location"
+            placeholder="e.g. Sector 2, Noida"
+            required
+            error={errors.location?.message as string}
+            {...register("location")}
+          />
+        </div>
+      </div>
     </div>
   );
 }

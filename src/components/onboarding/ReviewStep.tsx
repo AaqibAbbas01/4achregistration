@@ -66,6 +66,9 @@ export function ReviewStep() {
         <Row label="Email" value={data.email} />
         <Row label="Phone" value={data.phone} />
         {data.address && <Row label="Address" value={data.address} />}
+        <Row label="Counsellor" value={data.counsellorName} />
+        <Row label="Branch" value={data.branchName} />
+        <Row label="Location" value={data.location} />
       </Section>
 
       <Section title="Course Details">

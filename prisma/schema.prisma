@@ -18,20 +18,23 @@ model Student {
 }
 
 model Receipt {
-  id            String   @id
-  studentId     String
-  student       Student  @relation(fields: [studentId], references: [id])
-  course        String
-  batchDate     String
-  mode          String
-  totalFee      Float
-  amountPaid    Float
-  balanceDue    Float
-  paymentMode   String
-  transactionId String?
-  notes         String?
-  emailSent     Boolean  @default(false)
-  createdAt     DateTime @default(now())
+  id             String   @id
+  studentId      String
+  student        Student  @relation(fields: [studentId], references: [id])
+  course         String
+  counsellorName String   @default("")
+  branchName     String   @default("")
+  location       String   @default("")
+  batchDate      String
+  mode           String
+  totalFee       Float
+  amountPaid     Float
+  balanceDue     Float
+  paymentMode    String
+  transactionId  String?
+  notes          String?
+  emailSent      Boolean  @default(false)
+  createdAt      DateTime @default(now())
 }
 
 model CourseCatalog {

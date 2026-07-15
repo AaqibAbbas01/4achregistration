@@ -15,6 +15,9 @@ const editSchema = z
     phone: z.string().min(10, "Phone must be at least 10 digits"),
     address: z.string().optional(),
     course: z.string().min(1, "Please select a course"),
+    counsellorName: z.string().trim().min(2, "Counsellor name is required"),
+    branchName: z.string().trim().min(2, "Branch name is required"),
+    location: z.string().trim().min(2, "Location is required"),
     batchDate: z.string().min(1, "Please select a batch date"),
     mode: z.enum(["online", "offline"] as const),
     totalFee: z.coerce.number().min(1, "Total fee must be greater than 0"),
@@ -127,6 +130,48 @@ export function EditReceiptForm({ receiptId, defaultValues, studentEmail }: Edit
               ))}
             </select>
             {errors.course && <p className="text-xs text-red-500 mt-1">{errors.course.message}</p>}
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-gray-600 mb-1">
+              Counsellor Name
+            </label>
+            <input
+              {...register("counsellorName")}
+              className={inputCls(errors.counsellorName)}
+            />
+            {errors.counsellorName && (
+              <p className="text-xs text-red-500 mt-1">
+                {errors.counsellorName.message}
+              </p>
+            )}
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-gray-600 mb-1">
+              Branch Name
+            </label>
+            <input
+              {...register("branchName")}
+              className={inputCls(errors.branchName)}
+            />
+            {errors.branchName && (
+              <p className="text-xs text-red-500 mt-1">
+                {errors.branchName.message}
+              </p>
+            )}
+          </div>
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-medium text-gray-600 mb-1">
+              Location
+            </label>
+            <input
+              {...register("location")}
+              className={inputCls(errors.location)}
+            />
+            {errors.location && (
+              <p className="text-xs text-red-500 mt-1">
+                {errors.location.message}
+              </p>
+            )}
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">Batch Month</label>

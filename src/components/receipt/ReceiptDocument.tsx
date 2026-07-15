@@ -313,6 +313,9 @@ interface ReceiptDocumentProps {
   receipt: {
     id: string;
     course: string;
+    counsellorName: string;
+    branchName: string;
+    location: string;
     batchDate: string;
     mode: string;
     totalFee: number;
@@ -421,6 +424,20 @@ export function ReceiptDocument({ receipt }: ReceiptDocumentProps) {
             <View style={styles.fieldRow}>
               <Text style={styles.fieldLabel}>Mode:</Text>
               <Text style={styles.fieldValue}>{getModeLabel(receipt.mode)}</Text>
+            </View>
+            <View style={styles.fieldRow}>
+              <Text style={styles.fieldLabel}>Counsellor:</Text>
+              <Text style={styles.fieldValue}>
+                {receipt.counsellorName || "-"}
+              </Text>
+            </View>
+            <View style={styles.fieldRow}>
+              <Text style={styles.fieldLabel}>Branch:</Text>
+              <Text style={styles.fieldValue}>{receipt.branchName || "-"}</Text>
+            </View>
+            <View style={styles.fieldRow}>
+              <Text style={styles.fieldLabel}>Location:</Text>
+              <Text style={styles.fieldValue}>{receipt.location || "-"}</Text>
             </View>
           </View>
         </View>

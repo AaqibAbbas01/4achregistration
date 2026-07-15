@@ -9,6 +9,15 @@ export const personalInfoSchema = z.object({
     .max(15, "Phone must be at most 15 digits")
     .regex(/^[0-9+\-\s()]+$/, "Please enter a valid phone number"),
   address: z.string().optional(),
+  counsellorName: z
+    .string()
+    .trim()
+    .min(2, "Counsellor name must be at least 2 characters"),
+  branchName: z
+    .string()
+    .trim()
+    .min(2, "Branch name must be at least 2 characters"),
+  location: z.string().trim().min(2, "Location must be at least 2 characters"),
 });
 
 export const courseSelectionSchema = z.object({

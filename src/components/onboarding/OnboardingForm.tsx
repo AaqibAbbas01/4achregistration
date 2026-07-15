@@ -17,6 +17,9 @@ type OnboardingFormValues = {
   email: string;
   phone: string;
   address?: string;
+  counsellorName: string;
+  branchName: string;
+  location: string;
   course: string;
   batchDate: string;
   mode: "online" | "offline";
@@ -60,6 +63,9 @@ export function OnboardingForm() {
       email: "",
       phone: "",
       address: "",
+      counsellorName: "",
+      branchName: "",
+      location: "",
       course: "",
       batchDate: "",
       mode: undefined,
@@ -74,7 +80,15 @@ export function OnboardingForm() {
 
   const { trigger, handleSubmit, getValues } = methods;
   const stepFields: (keyof OnboardingFormValues)[][] = [
-    ["name", "email", "phone", "address"],
+    [
+      "name",
+      "email",
+      "phone",
+      "address",
+      "counsellorName",
+      "branchName",
+      "location",
+    ],
     ["course", "batchDate", "mode"],
     ["totalFee", "amountPaid", "balanceDue", "paymentMode", "transactionId"],
   ];

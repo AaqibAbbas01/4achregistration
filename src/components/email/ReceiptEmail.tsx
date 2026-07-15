@@ -27,6 +27,9 @@ interface ReceiptEmailProps {
   receipt: {
     id: string;
     course: string;
+    counsellorName: string;
+    branchName: string;
+    location: string;
     batchDate: string;
     mode: string;
     totalFee: number;
@@ -147,6 +150,24 @@ export function ReceiptEmail({
             <Row style={styles.infoRow}>
               <Column style={styles.infoLabel}>Mode</Column>
               <Column style={styles.infoValue}>{getModeLabel(receipt.mode)}</Column>
+            </Row>
+            <Row style={styles.infoRow}>
+              <Column style={styles.infoLabel}>Counsellor</Column>
+              <Column className="mobile-value" style={styles.infoValue}>
+                {receipt.counsellorName || "-"}
+              </Column>
+            </Row>
+            <Row style={styles.infoRow}>
+              <Column style={styles.infoLabel}>Branch</Column>
+              <Column className="mobile-value" style={styles.infoValue}>
+                {receipt.branchName || "-"}
+              </Column>
+            </Row>
+            <Row style={styles.infoRow}>
+              <Column style={styles.infoLabel}>Location</Column>
+              <Column className="mobile-value" style={styles.infoValue}>
+                {receipt.location || "-"}
+              </Column>
             </Row>
           </Section>
 

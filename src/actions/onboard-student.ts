@@ -85,6 +85,9 @@ export async function onboardStudent(data: OnboardingData): Promise<{
         id: receiptId,
         studentId: student.id,
         course: data.course,
+        counsellorName: data.counsellorName,
+        branchName: data.branchName,
+        location: data.location,
         batchDate: data.batchDate,
         mode: data.mode,
         totalFee: Number(data.totalFee),
@@ -253,6 +256,9 @@ export async function resendReceiptEmail(receiptId: string): Promise<{
 
 export interface UpdateReceiptData {
   course: string;
+  counsellorName: string;
+  branchName: string;
+  location: string;
   batchDate: string;
   mode: string;
   totalFee: number;
@@ -295,6 +301,9 @@ export async function updateReceipt(
         where: { id: receiptId },
         data: {
           course: data.course,
+          counsellorName: data.counsellorName,
+          branchName: data.branchName,
+          location: data.location,
           batchDate: data.batchDate,
           mode: data.mode,
           totalFee: Number(data.totalFee),

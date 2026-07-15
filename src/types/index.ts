@@ -3,6 +3,9 @@ export interface StudentFormData {
   email: string;
   phone: string;
   address?: string;
+  counsellorName: string;
+  branchName: string;
+  location: string;
 }
 
 export interface CourseFormData {
@@ -34,6 +37,9 @@ export interface ReceiptData {
     address?: string | null;
   };
   course: string;
+  counsellorName: string;
+  branchName: string;
+  location: string;
   batchDate: string;
   mode: string;
   totalFee: number;

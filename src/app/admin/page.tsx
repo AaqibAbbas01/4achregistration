@@ -208,6 +208,9 @@ export default async function AdminPage() {
                     <th className="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
                       Course
                     </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
+                      Branch / Counsellor
+                    </th>
                     <th className="px-5 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide">
                       Amount Paid
                     </th>
@@ -227,6 +230,9 @@ export default async function AdminPage() {
                   {(receipts as Array<{
                     id: string;
                     course: string;
+                    counsellorName: string;
+                    branchName: string;
+                    location: string;
                     amountPaid: number;
                     balanceDue: number;
                     emailSent: boolean;
@@ -255,6 +261,17 @@ export default async function AdminPage() {
                         <span className="text-xs text-gray-700">
                           {getCourseName(receipt.course)}
                         </span>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <p className="text-xs font-medium text-gray-700">
+                          {receipt.branchName || "-"}
+                        </p>
+                        <p className="text-xs text-gray-400">
+                          {receipt.location || "-"}
+                        </p>
+                        <p className="text-xs text-gray-400">
+                          {receipt.counsellorName || "-"}
+                        </p>
                       </td>
                       <td className="px-5 py-3.5 text-right font-semibold text-green-700">
                         {formatCurrency(receipt.amountPaid)}
