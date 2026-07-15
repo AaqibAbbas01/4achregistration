@@ -21,12 +21,14 @@ import {
   Mail,
   Pencil,
 } from "lucide-react";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 interface ReceiptPageProps {
   params: { id: string };
 }
 
 export default async function ReceiptPage({ params }: ReceiptPageProps) {
+  const isAdmin = isAdminAuthenticated();
   const receipt = await prisma.receipt.findUnique({
     where: { id: params.id },
     include: { student: true },
@@ -59,14 +61,18 @@ export default async function ReceiptPage({ params }: ReceiptPageProps) {
               studentEmail={student.email}
               emailSent={receipt.emailSent}
             />
-            <Link
-              href={`/receipt/${receipt.id}/edit`}
-              className="flex items-center gap-1.5 px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50 transition-colors"
-            >
-              <Pencil className="w-4 h-4" />
-              Edit
-            </Link>
-            <DeleteReceiptButton receiptId={receipt.id} redirectTo="/admin" />
+            {isAdmin && (
+              <>
+                <Link
+                  href={`/receipt/${receipt.id}/edit`}
+                  className="flex items-center gap-1.5 px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+                >
+                  <Pencil className="w-4 h-4" />
+                  Edit
+                </Link>
+                <DeleteReceiptButton receiptId={receipt.id} redirectTo="/admin" />
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -272,15 +278,16 @@ export default async function ReceiptPage({ params }: ReceiptPageProps) {
           </div>
         </div>
 
-        {/* Back to admin link */}
-        <div className="mt-4 text-center print:hidden">
-          <a
-            href="/admin"
-            className="text-sm text-green-700 hover:underline"
-          >
-            ← Back to Admin Dashboard
-          </a>
-        </div>
+        {isAdmin && (
+          <div className="mt-4 text-center print:hidden">
+            <a
+              href="/admin"
+              className="text-sm text-green-700 hover:underline"
+            >
+              ← Back to Admin Dashboard
+            </a>
+          </div>
+        )}
       </div>
     </div>
   );

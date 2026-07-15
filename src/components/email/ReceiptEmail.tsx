@@ -10,6 +10,7 @@ import {
   Hr,
   Link,
   Img,
+  Preview,
 } from "@react-email/components";
 import {
   formatCurrency,
@@ -19,8 +20,10 @@ import {
   getPaymentModeLabel,
 } from "@/lib/utils";
 import { INSTITUTE } from "@/lib/constants";
+import React from "react";
 
 interface ReceiptEmailProps {
+  logoSrc?: string;
   receipt: {
     id: string;
     course: string;
@@ -41,7 +44,10 @@ interface ReceiptEmailProps {
   };
 }
 
-export function ReceiptEmail({ receipt }: ReceiptEmailProps) {
+export function ReceiptEmail({
+  receipt,
+  logoSrc = "https://4achievers.com/2026_images/images/4achievers_logo.webp",
+}: ReceiptEmailProps) {
   const { student } = receipt;
   const isFullyPaid = receipt.balanceDue === 0;
 
@@ -54,25 +60,32 @@ export function ReceiptEmail({ receipt }: ReceiptEmailProps) {
 
   return (
     <Html lang="en">
-      <Head />
-      <Body style={styles.body}>
-        <Container style={styles.container}>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style>{mobileStyles}</style>
+      </Head>
+      <Preview>Your 4Achievers fee receipt {receipt.id}</Preview>
+      <Body className="email-body" style={styles.body}>
+        <Container className="email-container" style={styles.container}>
           {/* Header */}
-          <Section style={styles.header}>
+          <Section className="mobile-pad" style={styles.header}>
             <Img
-              src="https://4achievers.com/2026_images/images/4achievers_logo.webp"
+              src={logoSrc}
               alt="4Achievers – Building AI-Ready Professionals"
-              width="260"
+              width="220"
+              height="57"
+              className="mobile-logo"
               style={styles.logoImg}
             />
           </Section>
 
           {/* Receipt Title */}
-          <Section style={styles.titleSection}>
+          <Section className="mobile-pad" style={styles.titleSection}>
             <Text style={styles.receiptTitle}>Fee Receipt</Text>
-            <Text style={styles.receiptMeta}>
-              Receipt No: <strong>{receipt.id}</strong> &nbsp;·&nbsp; Date:{" "}
-              {formatDate(receipt.createdAt)}
+            <Text className="receipt-meta" style={styles.receiptMeta}>
+              Receipt No: <strong>{receipt.id}</strong>
+              <br />
+              Date: {formatDate(receipt.createdAt)}
             </Text>
             <Section
               style={isFullyPaid ? styles.badgePaid : styles.badgePartial}
@@ -88,7 +101,7 @@ export function ReceiptEmail({ receipt }: ReceiptEmailProps) {
           </Section>
 
           {/* Greeting */}
-          <Section style={styles.greetingSection}>
+          <Section className="mobile-pad" style={styles.greetingSection}>
             <Text style={styles.greeting}>Dear {student.name},</Text>
             <Text style={styles.greetingText}>
               Thank you for enrolling at <strong>4Achievers</strong>! Your fee
@@ -98,7 +111,7 @@ export function ReceiptEmail({ receipt }: ReceiptEmailProps) {
           </Section>
 
           {/* Student Info */}
-          <Section style={styles.infoCard}>
+          <Section className="mobile-card" style={styles.infoCard}>
             <Text style={styles.cardTitle}>Student Information</Text>
             <Hr style={styles.cardDivider} />
             <Row style={styles.infoRow}>
@@ -107,7 +120,9 @@ export function ReceiptEmail({ receipt }: ReceiptEmailProps) {
             </Row>
             <Row style={styles.infoRow}>
               <Column style={styles.infoLabel}>Email</Column>
-              <Column style={styles.infoValue}>{student.email}</Column>
+              <Column className="mobile-value" style={styles.infoValue}>
+                {student.email}
+              </Column>
             </Row>
             <Row style={styles.infoRow}>
               <Column style={styles.infoLabel}>Phone</Column>
@@ -116,12 +131,12 @@ export function ReceiptEmail({ receipt }: ReceiptEmailProps) {
           </Section>
 
           {/* Course Info */}
-          <Section style={styles.infoCard}>
+          <Section className="mobile-card" style={styles.infoCard}>
             <Text style={styles.cardTitle}>Course Details</Text>
             <Hr style={styles.cardDivider} />
             <Row style={styles.infoRow}>
               <Column style={styles.infoLabel}>Course</Column>
-              <Column style={styles.infoValue}>
+              <Column className="mobile-value" style={styles.infoValue}>
                 {getCourseName(receipt.course)}
               </Column>
             </Row>
@@ -136,7 +151,7 @@ export function ReceiptEmail({ receipt }: ReceiptEmailProps) {
           </Section>
 
           {/* Fee Table */}
-          <Section style={styles.feeTable}>
+          <Section className="mobile-card" style={styles.feeTable}>
             <Text style={styles.cardTitle}>Fee Summary</Text>
             <Hr style={styles.cardDivider} />
             <Row style={styles.feeRow}>
@@ -169,18 +184,20 @@ export function ReceiptEmail({ receipt }: ReceiptEmailProps) {
           </Section>
 
           {/* Payment Info */}
-          <Section style={styles.paymentSection}>
+          <Section className="mobile-card" style={styles.paymentSection}>
             <Row>
-              <Column style={styles.paymentBox}>
+              <Column className="mobile-stack" style={styles.paymentBox}>
                 <Text style={styles.paymentLabel}>Payment Mode</Text>
                 <Text style={styles.paymentValue}>
                   {getPaymentModeLabel(receipt.paymentMode)}
                 </Text>
               </Column>
               {receipt.transactionId && (
-                <Column style={styles.paymentBox}>
+                <Column className="mobile-stack mobile-stack-spaced" style={styles.paymentBox}>
                   <Text style={styles.paymentLabel}>Transaction ID</Text>
-                  <Text style={styles.paymentValue}>{receipt.transactionId}</Text>
+                  <Text className="mobile-value" style={styles.paymentValue}>
+                    {receipt.transactionId}
+                  </Text>
                 </Column>
               )}
             </Row>
@@ -188,15 +205,15 @@ export function ReceiptEmail({ receipt }: ReceiptEmailProps) {
 
           {/* Notes */}
           {receipt.notes && (
-            <Section style={styles.notesSection}>
+            <Section className="mobile-card" style={styles.notesSection}>
               <Text style={styles.notesLabel}>Notes</Text>
               <Text style={styles.notesText}>{receipt.notes}</Text>
             </Section>
           )}
 
           {/* Footer */}
-          <Hr style={styles.footerDivider} />
-          <Section style={styles.footer}>
+          <Hr className="mobile-footer-divider" style={styles.footerDivider} />
+          <Section className="mobile-pad" style={styles.footer}>
             <Text style={styles.footerInstitute}>4Achievers</Text>
             <Text style={styles.footerAddress}>{INSTITUTE.address}</Text>
             <Text style={styles.footerContact}>
@@ -424,3 +441,45 @@ const styles: Record<string, React.CSSProperties> = {
     margin: 0,
   },
 };
+
+const mobileStyles = `
+  @media only screen and (max-width: 600px) {
+    .email-body {
+      padding: 0 !important;
+    }
+    .email-container {
+      width: 100% !important;
+      max-width: 100% !important;
+      border-radius: 0 !important;
+    }
+    .mobile-pad {
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+    }
+    .mobile-card {
+      margin-left: 16px !important;
+      margin-right: 16px !important;
+    }
+    .mobile-logo {
+      width: 200px !important;
+      height: auto !important;
+      max-width: 100% !important;
+    }
+    .mobile-stack {
+      display: block !important;
+      width: 100% !important;
+      padding-right: 0 !important;
+    }
+    .mobile-stack-spaced {
+      padding-top: 12px !important;
+    }
+    .mobile-value {
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+    }
+    .mobile-footer-divider {
+      margin-left: 16px !important;
+      margin-right: 16px !important;
+    }
+  }
+`;

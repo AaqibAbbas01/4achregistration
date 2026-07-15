@@ -8,6 +8,9 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { COURSES } from "@/lib/constants";
 import { DeleteReceiptButton } from "@/components/receipt/DeleteReceiptButton";
+import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { logoutAdmin } from "@/actions/admin-auth";
 import {
   Users,
   Receipt,
@@ -17,6 +20,7 @@ import {
   Clock,
   Plus,
   Pencil,
+  LogOut,
 } from "lucide-react";
 
 export const metadata = {
@@ -29,6 +33,10 @@ type StudentWithReceipts = Awaited<ReturnType<typeof prisma.student.findMany<{ i
 type ReceiptWithStudent = Awaited<ReturnType<typeof prisma.receipt.findMany<{ include: { student: true } }>>>[number];
 
 export default async function AdminPage() {
+  if (!isAdminAuthenticated()) {
+    return <AdminLoginForm />;
+  }
+
   let students: StudentWithReceipts[] = [];
   let receipts: ReceiptWithStudent[] = [];
   let dbError: string | null = null;
@@ -83,13 +91,25 @@ export default async function AdminPage() {
               className="object-contain"
             />
           </div>
-          <a
-            href="/onboarding"
-            className="inline-flex items-center gap-2 bg-green-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-green-700 transition-colors"
-          >
-            <Plus className="w-4 h-4" />
-            New Student
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="/onboarding"
+              className="inline-flex items-center gap-2 bg-green-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-green-700 transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              New Student
+            </a>
+            <form action={logoutAdmin}>
+              <button
+                type="submit"
+                title="Sign out"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors"
+              >
+                <LogOut className="h-4 w-4" />
+                <span className="sr-only">Sign out</span>
+              </button>
+            </form>
+          </div>
         </div>
       </header>
 

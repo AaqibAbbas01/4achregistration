@@ -79,7 +79,7 @@ export const INSTITUTE = {
   address:
     "First Floor, Sheesham Courtyard, Plot No. 28, Mehrauli - Badarpur Rd, Saidulajab, Saiyad Ul Ajaib Village, Saket, New Delhi, Delhi 110030",
   email: "info@4achievers.com",
-  receiptsEmail: "receipts@4achievers.com",
+  receiptsEmail: "receipt@4achieversonline.com",
   website: "4achievers.com",
   phone: "+91-XXXXXXXXXX",
 };

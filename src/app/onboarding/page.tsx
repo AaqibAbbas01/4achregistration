@@ -11,7 +11,7 @@ export default function OnboardingPage() {
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
       {/* Header */}
       <header className="bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4">
           <div>
             <Image
               src="/4achievers-logo.png"
@@ -21,12 +21,6 @@ export default function OnboardingPage() {
               className="object-contain"
             />
           </div>
-          <a
-            href="/admin"
-            className="text-sm text-gray-500 hover:text-green-700 transition-colors"
-          >
-            Admin Dashboard →
-          </a>
         </div>
       </header>
 

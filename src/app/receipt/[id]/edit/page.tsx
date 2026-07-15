@@ -1,9 +1,10 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { EditReceiptForm } from "@/components/receipt/EditReceiptForm";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,10 @@ interface EditReceiptPageProps {
 }
 
 export default async function EditReceiptPage({ params }: EditReceiptPageProps) {
+  if (!isAdminAuthenticated()) {
+    redirect("/admin");
+  }
+
   const receipt = await prisma.receipt.findUnique({
     where: { id: params.id },
     include: { student: true },

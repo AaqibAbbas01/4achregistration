@@ -10,6 +10,49 @@ import { renderToBuffer } from "@react-pdf/renderer";
 import { ReceiptDocument } from "@/components/receipt/ReceiptDocument";
 import { revalidatePath } from "next/cache";
 import React from "react";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { readFile } from "fs/promises";
+import path from "path";
+
+const EMAIL_LOGO_CONTENT_ID = "4achievers-logo";
+
+type EmailAttachment = {
+  filename: string;
+  content: Buffer;
+  contentId?: string;
+};
+
+async function buildEmailAttachments(
+  pdfBuffer: Buffer | null,
+  receiptId: string
+) {
+  const attachments: EmailAttachment[] = [];
+  let logoSrc =
+    "https://4achievers.com/2026_images/images/4achievers_logo.webp";
+
+  try {
+    const logoBuffer = await readFile(
+      path.join(process.cwd(), "public", "4achievers-logo.png")
+    );
+    attachments.push({
+      filename: "4achievers-logo.png",
+      content: logoBuffer,
+      contentId: EMAIL_LOGO_CONTENT_ID,
+    });
+    logoSrc = `cid:${EMAIL_LOGO_CONTENT_ID}`;
+  } catch (error) {
+    console.error("Email logo attachment error:", error);
+  }
+
+  if (pdfBuffer) {
+    attachments.push({
+      filename: `Receipt-${receiptId}.pdf`,
+      content: pdfBuffer,
+    });
+  }
+
+  return { attachments, logoSrc };
+}
 
 export async function onboardStudent(data: OnboardingData): Promise<{
   success: boolean;
@@ -75,6 +118,10 @@ export async function onboardStudent(data: OnboardingData): Promise<{
     let emailSent = false;
     let emailError: string | undefined;
     try {
+      const { attachments, logoSrc } = await buildEmailAttachments(
+        pdfBuffer,
+        receiptId
+      );
       const { render } = await import("@react-email/render");
       const emailHtml = await render(
         React.createElement(ReceiptEmail, {
@@ -82,12 +129,9 @@ export async function onboardStudent(data: OnboardingData): Promise<{
             ...receipt,
             student: receipt.student,
           },
+          logoSrc,
         })
       );
-
-      const attachments: { filename: string; content: Buffer }[] = pdfBuffer
-        ? [{ filename: `Receipt-${receiptId}.pdf`, content: pdfBuffer }]
-        : [];
 
       const fromEmail = process.env.RESEND_FROM_EMAIL || INSTITUTE.receiptsEmail;
 
@@ -162,6 +206,10 @@ export async function resendReceiptEmail(receiptId: string): Promise<{
       console.error("PDF generation error:", pdfError);
     }
 
+    const { attachments, logoSrc } = await buildEmailAttachments(
+      pdfBuffer,
+      receiptId
+    );
     const { render } = await import("@react-email/render");
     const emailHtml = await render(
       React.createElement(ReceiptEmail, {
@@ -169,12 +217,9 @@ export async function resendReceiptEmail(receiptId: string): Promise<{
           ...receipt,
           student: receipt.student,
         },
+        logoSrc,
       })
     );
-
-    const attachments: { filename: string; content: Buffer }[] = pdfBuffer
-      ? [{ filename: `Receipt-${receiptId}.pdf`, content: pdfBuffer }]
-      : [];
 
     const fromEmail = process.env.RESEND_FROM_EMAIL || INSTITUTE.receiptsEmail;
 
@@ -226,6 +271,10 @@ export async function updateReceipt(
   receiptId: string,
   data: UpdateReceiptData
 ): Promise<{ success: boolean; error?: string }> {
+  if (!isAdminAuthenticated()) {
+    return { success: false, error: "Admin login required" };
+  }
+
   try {
     const receipt = await prisma.receipt.findUnique({
       where: { id: receiptId },
@@ -270,6 +319,10 @@ export async function updateReceipt(
 export async function deleteReceipt(
   receiptId: string
 ): Promise<{ success: boolean; error?: string }> {
+  if (!isAdminAuthenticated()) {
+    return { success: false, error: "Admin login required" };
+  }
+
   try {
     const receipt = await prisma.receipt.findUnique({
       where: { id: receiptId },
